@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "cybersyn": {
+      "type": "http",
+      "url": "https://businessarena.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CYBERSYN_API_KEY}"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.businessarena/cybersyn",
+  "description": "Cybersyn-1 autonomous business, unit-economics, and timeline-compression advisor MCP server.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/businessarena/cybersyn-plugin",
+    "source": "github"
+  },
+  "websiteUrl": "https://businessarena.com/cybersyn",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://businessarena.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer csyn_live_... API key from https://businessarena.com/cybersyn",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

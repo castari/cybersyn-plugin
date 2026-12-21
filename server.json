@@ -4,7 +4,7 @@
   "description": "Cybersyn-1 autonomous business, unit-economics, and timeline-compression advisor MCP server.",
   "version": "1.0.0",
   "repository": {
-    "url": "https://github.com/businessarena/cybersyn-plugin",
+    "url": "https://github.com/castari/cybersyn-plugin",
     "source": "github"
   },
   "websiteUrl": "https://businessarena.com/cybersyn",

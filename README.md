@@ -1,4 +1,4 @@
-# Cybersyn Plugin (`businessarena/cybersyn-plugin`)
+# Cybersyn Plugin (`castari/cybersyn-plugin`)
 
 Cross-harness MCP & Skill plugin for **Cybersyn-1** — Business Arena's autonomous business, ambition, and unit-economics model.
 

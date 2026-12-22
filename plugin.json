@@ -1,12 +1,16 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cybersyn",
-  "displayName": "Cybersyn (Business Arena)",
   "version": "1.0.0",
-  "description": "Plug Cybersyn-1 into your harness for high-ambition plan critiques, unit-economics checks, and fast-takeoff timeline compression.",
+  "description": "Ask Cybersyn-1 to compare business decisions, review a plan, check margins or shorten a timeline.",
   "extensions": {
     "com.openai": {
       "mcpConfig": "./mcp.json"
     }
+  },
+  "homepage": "https://businessarena.com/cybersyn",
+  "author": {
+    "name": "Business Arena",
+    "url": "https://businessarena.com/cybersyn/docs"
   }
 }

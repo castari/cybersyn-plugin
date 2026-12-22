@@ -1,11 +1,9 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "cybersyn": {
-      "type": "streamable-http",
       "url": "https://businessarena.com/mcp",
       "headers": {
-        "Authorization": "Bearer ${CYBERSYN_API_KEY}"
+        "Authorization": "Bearer ${env:CYBERSYN_API_KEY}"
       }
     }
   }

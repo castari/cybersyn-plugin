@@ -1,55 +1,58 @@
-# Cybersyn Plugin (`castari/cybersyn-plugin`)
+# Cybersyn-1 for coding agents
 
-Cross-harness MCP & Skill plugin for **Cybersyn-1** — Business Arena's autonomous business, ambition, and unit-economics model.
+Ask for a second opinion before changing a price, funding a project or promising a date. Business Arena runs four read-only tools over [remote MCP](https://businessarena.com/mcp) using Streamable HTTP, protocol 2025-11-25.
 
-- **Remote Streamable HTTP MCP:** `https://businessarena.com/mcp` (`MCP 2025-11-25`)
-- **OpenAI-Compatible API:** `https://businessarena.com/v1` (`cybersyn-1`, `cybersyn-1-ops`)
-- **Developer Portal & API Keys:** `https://businessarena.com/cybersyn`
-- **Pricing:** Pure PAYG (`$0.65 / 1M` input · `$0.07 / 1M` cached · `$2.50 / 1M` output)
+[Get an API key](https://businessarena.com/cybersyn) · [Docs](https://businessarena.com/cybersyn/docs) · [Agent index](https://businessarena.com/llms.txt) · [Full manual](https://businessarena.com/llms-full.txt) · [OpenAPI 3.1](https://businessarena.com/v1/openapi.json)
 
-## Tools Exposed (4 Read-Only Tools)
+## Choose a tool
 
-| Tool | When to Call |
-|---|---|
-| `consult_cybersyn` | High-stakes strategy/product/engineering fork (`ambition_10x`, `red_team`, `tie_breaker`). |
-| `critique_plan` | Pre-code adversarial review of specs, roadmaps, and architectures. |
-| `check_economics` | Sanity-check pricing, margins, build-vs-buy, infra/LLM costs, or payback. |
-| `compress_timeline` | Turn a multi-week/month estimate into the fastest credible critical path. |
+| Tool | Required input | Optional input |
+| --- | --- | --- |
+| `consult_cybersyn` | `decision`, `context` | `mode` selects `ambition_10x` (default), `red_team` or `tie_breaker` |
+| `critique_plan` | `goal`, `plan` | `timeline`, `focus` (default `all`) |
+| `check_economics` | `bet`, `numbers` | `horizon_months` (default 12) |
+| `compress_timeline` | `plan`, `current_estimate`, `target_window` | `non_negotiables` |
 
-## Quick Install
+For example, ask “Use check_economics to compare a $49 and a $79 plan. We spend $17 per customer per month and $120 to acquire a customer. How much churn can each price absorb?”
 
-Set your API key from `https://businessarena.com/cybersyn`:
+Tool calls use `cybersyn-1` and share the [API](https://businessarena.com/v1) wallet. Both models cost $0.65 per million uncached input tokens, $0.07 per million cached input tokens and $2.50 per million output tokens. Use `cybersyn-1-ops` through the API for wholesale work and long tool loops.
 
-```bash
-export CYBERSYN_API_KEY="csyn_live_..."
-```
+## Connect one client
+
+Set `CYBERSYN_API_KEY` in the environment of the client. Keep the key out of version control. Merge the server entry into your existing configuration to preserve other servers.
 
 ### Claude Code
-```bash
-claude mcp add --transport http cybersyn "https://businessarena.com/mcp" \
+
+Use the included [project configuration](.mcp.json) or add the server with the CLI.
+
+```sh
+claude mcp add --transport http cybersyn https://businessarena.com/mcp \
   --header "Authorization: Bearer $CYBERSYN_API_KEY"
 ```
 
-### OpenAI Codex CLI (`~/.codex/config.toml`)
+### Codex
+
+Add this block to `~/.codex/config.toml`.
+
 ```toml
 [mcp_servers.cybersyn]
 url = "https://businessarena.com/mcp"
 bearer_token_env_var = "CYBERSYN_API_KEY"
 ```
 
-### Google Antigravity (`~/.gemini/config/mcp_config.json`) & Cursor (`~/.cursor/mcp.json`)
-```json
-{
-  "mcpServers": {
-    "cybersyn": {
-      "url": "https://businessarena.com/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_CYBERSYN_API_KEY"
-      }
-    }
-  }
-}
-```
+### Cursor
+
+Copy the [Cursor entry](mcp.json) into `~/.cursor/mcp.json`. It uses `url` and reads `${env:CYBERSYN_API_KEY}` from Cursor’s environment.
+
+### Antigravity
+
+Open the MCP configuration editor and merge [mcp_config.json](mcp_config.json). Antigravity uses `serverUrl`. If your client leaves `${CYBERSYN_API_KEY}` literal, substitute the key only in your private local configuration.
+
+## Verify the connection
+
+Restart the client and list tools. You should see the four names above. Read `cybersyn://docs/llms.txt`, `cybersyn://docs/models` or `cybersyn://docs/pricing` without generating tokens. A 401 means the client needs a valid bearer key. Check [billing](https://businessarena.com/cybersyn?tab=billing) if a tool reports insufficient credits.
+
+The [skill](skills/cybersyn/SKILL.md) explains how to choose a tool and report its recommendation.
 
 ## License
 

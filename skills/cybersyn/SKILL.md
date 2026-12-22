@@ -1,23 +1,25 @@
 ---
 name: cybersyn
-description: Consult Cybersyn (Business Arena's autonomous business model) when planning a multi-day feature/product, checking pricing/unit economics, compressing a slow roadmap, or explicitly asked for /cybersyn.
+description: Ask Business Arena’s Cybersyn-1 for a second opinion on a business decision, plan, price or deadline when the user requests Cybersyn or faces a consequential tradeoff.
 ---
 
-# Cybersyn Consultation Skill
+# Consult Cybersyn-1
 
-Use the `cybersyn` MCP tools as a cross-family reality check on ambition, execution speed, and unit economics.
+Use one metered call per decision. Skip routine edits and syntax questions. Share the constraints, numbers and assumptions needed to answer the question. Omit secrets and identifying customer details.
 
-## When to call
-- **Explicit:** The user asks for `/cybersyn`, "ask Cybersyn", "sanity-check ambition", or "what would Cybersyn say".
-- **High-stakes forks (at most once per plan):** Before committing to a multi-week roadmap, major pricing/packaging change, hiring/infra spend, or when stuck after 2+ failed approaches.
+## Choose the closest question
 
-## When NOT to call
-- Never call for routine code edits, syntax questions, formatting, or single-function bug fixes.
+- Which option should we take? Call `consult_cybersyn` with `decision` and `context`. Use `mode` of `tie_breaker` for a choice, `red_team` for risks or `ambition_10x` for a bigger target.
+- Where could the plan fail? Call `critique_plan` with `goal` and `plan`. Add `timeline` or set `focus` to `all`, `ambition`, `scope_cut`, `risks` or `sequencing`.
+- Will the numbers work? Call `check_economics` with `bet` and `numbers`. Include units and periods. Set `horizon_months` to a positive integer if 12 months is unsuitable.
+- What can ship sooner? Call `compress_timeline` with `plan`, `current_estimate` and `target_window`. Include hard constraints in `non_negotiables`.
 
-## Tool routing
-- `critique_plan` — Review a draft spec, architecture, or roadmap before writing code.
-- `check_economics` — Pressure-test margins, pricing, build-vs-buy, or hiring burn.
-- `compress_timeline` — Collapse a multi-week/multi-month estimate into the fastest credible late-2026 critical path.
-- `consult_cybersyn` — General high-stakes fork (`mode: ambition_10x | red_team | tie_breaker`).
+Use nonempty strings except for the month count. If the tool returns `isError`, explain the issue before retrying. Verify the math, identify any missing assumption and tell the user what you recommend changing and why.
 
-After calling Cybersyn, surface its verdict concisely and state what concrete change (if any) you recommend making to the plan.
+## References
+
+- [Keys and credits](https://businessarena.com/cybersyn)
+- [Docs](https://businessarena.com/cybersyn/docs)
+- [Remote MCP](https://businessarena.com/mcp)
+- [Agent index](https://businessarena.com/llms.txt)
+- [OpenAPI](https://businessarena.com/v1/openapi.json)

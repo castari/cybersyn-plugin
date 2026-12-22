@@ -1,13 +1,13 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.businessarena/cybersyn",
-  "description": "Cybersyn-1 autonomous business, unit-economics, and timeline-compression advisor MCP server.",
+  "description": "Use Cybersyn-1 to review plans, check margins and find a faster way to ship.",
   "version": "1.0.0",
   "repository": {
     "url": "https://github.com/castari/cybersyn-plugin",
     "source": "github"
   },
-  "websiteUrl": "https://businessarena.com/cybersyn",
+  "websiteUrl": "https://businessarena.com/cybersyn/docs",
   "remotes": [
     {
       "type": "streamable-http",
@@ -15,9 +15,10 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer csyn_live_... API key from https://businessarena.com/cybersyn",
+          "description": "Send Bearer <key>. Get a key at https://businessarena.com/cybersyn",
           "isRequired": true,
-          "isSecret": true
+          "isSecret": true,
+          "format": "string"
         }
       ]
     }

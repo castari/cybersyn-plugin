@@ -1,7 +1,10 @@
 {
   "name": "cybersyn",
   "version": "1.0.0",
-  "description": "Cross-family autonomous business & ambition model built by Business Arena: critique plans, check economics, compress timelines.",
-  "author": { "name": "Business Arena", "url": "https://businessarena.com" },
+  "description": "Ask Cybersyn-1 to compare business decisions, review a plan, check margins or shorten a timeline.",
+  "author": {
+    "name": "Business Arena",
+    "url": "https://businessarena.com/cybersyn/docs"
+  },
   "homepage": "https://businessarena.com/cybersyn"
 }

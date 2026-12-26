@@ -26,7 +26,7 @@ Set `CYBERSYN_API_KEY` in the environment of the client. Keep the key out of ver
 Use the included [project configuration](.mcp.json) or add the server with the CLI.
 
 ```sh
-claude mcp add --transport http cybersyn https://api.businessarena.ai/mcp \
+claude mcp add --scope user --transport http cybersyn https://api.businessarena.ai/mcp \
   --header "Authorization: Bearer $CYBERSYN_API_KEY"
 ```
 

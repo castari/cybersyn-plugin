@@ -20,6 +20,6 @@ Use nonempty strings except for the month count. If the tool returns `isError`, 
 
 - [Keys and credits](https://businessarena.com/cybersyn)
 - [Docs](https://businessarena.com/cybersyn/docs)
-- [Remote MCP](https://businessarena.com/mcp)
+- [Remote MCP](https://api.businessarena.ai/mcp)
 - [Agent index](https://businessarena.com/llms.txt)
-- [OpenAPI](https://businessarena.com/v1/openapi.json)
+- [OpenAPI](https://api.businessarena.ai/v1/openapi.json)

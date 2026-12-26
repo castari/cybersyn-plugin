@@ -11,7 +11,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://businessarena.com/mcp",
+      "url": "https://api.businessarena.ai/mcp",
       "headers": [
         {
           "name": "Authorization",

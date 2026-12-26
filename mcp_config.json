@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "cybersyn": {
-      "serverUrl": "https://businessarena.com/mcp",
+      "serverUrl": "https://api.businessarena.ai/mcp",
       "headers": {
         "Authorization": "Bearer ${CYBERSYN_API_KEY}"
       }

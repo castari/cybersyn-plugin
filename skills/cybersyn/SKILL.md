@@ -5,7 +5,7 @@ description: Ask Business Arena’s Cybersyn-1 for a second opinion on a busines
 
 # Consult Cybersyn-1
 
-Use one metered call per decision. Skip routine edits and syntax questions. Share the constraints, numbers and assumptions needed to answer the question. Omit secrets and identifying customer details.
+Every tool runs Cybersyn-1, Business Arena's single public model, in a variant tuned for concise advice. Use one metered call per decision. Skip routine edits and syntax questions. Share the constraints, numbers and assumptions needed to answer the question. Omit secrets and identifying customer details.
 
 ## Choose the closest question
 
@@ -20,6 +20,7 @@ Use nonempty strings except for the month count. If the tool returns `isError`, 
 
 - [Keys and credits](https://businessarena.com/cybersyn)
 - [Docs](https://businessarena.com/cybersyn/docs)
+- [Agent setup](https://businessarena.com/cybersyn/agents.md)
 - [Remote MCP](https://api.businessarena.ai/mcp)
 - [Agent index](https://businessarena.com/llms.txt)
 - [OpenAPI](https://api.businessarena.ai/v1/openapi.json)

@@ -21,8 +21,6 @@ There is one public model, `cybersyn-1` (262,144 token context). Remote MCP tool
 
 Set `CYBERSYN_API_KEY` in the environment of the client. Keep the key out of version control. Merge the server entry into your existing configuration to preserve other servers.
 
-One-click install: [Add to Cursor](https://cursor.com/install-mcp?name=cybersyn&config=eyJ1cmwiOiJodHRwczovL2FwaS5idXNpbmVzc2FyZW5hLmFpL21jcCIsImhlYWRlcnMiOnsiQXV0aG9yaXphdGlvbiI6IkJlYXJlciAke2VudjpDWUJFUlNZTl9BUElfS0VZfSJ9fQ%3D%3D). It reads `CYBERSYN_API_KEY` from Cursor's environment.
-
 ### Claude Code
 
 Use the included [project configuration](.mcp.json) or add the server with the CLI.

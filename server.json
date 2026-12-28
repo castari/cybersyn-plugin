@@ -1,6 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.businessarena/cybersyn",
+  "title": "Cybersyn-1",
   "description": "Use Cybersyn-1 to review plans, check margins and find a faster way to ship.",
   "version": "1.0.0",
   "repository": {

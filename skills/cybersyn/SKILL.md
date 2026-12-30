@@ -14,7 +14,7 @@ Every tool runs Cybersyn-1, Business Arena's single public model, in a variant t
 - Will the numbers work? Call `check_economics` with `bet` and `numbers`. Include units and periods. Set `horizon_months` to a positive integer if 12 months is unsuitable.
 - What can ship sooner? Call `compress_timeline` with `plan`, `current_estimate` and `target_window`. Include hard constraints in `non_negotiables`.
 
-Use nonempty strings except for the month count. If the tool returns `isError`, explain the issue before retrying. Verify the math, identify any missing assumption and tell the user what you recommend changing and why.
+Use nonempty strings except for the month count. If a tool returns `isError`, report the error and any charge in `_meta.cost_micros` before retrying. Verify the math, flag missing assumptions and explain what you recommend changing and why.
 
 ## References
 

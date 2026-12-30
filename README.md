@@ -15,7 +15,11 @@ Ask for a second opinion before changing a price, funding a project or promising
 
 For example, ask “Use check_economics to compare a $49 and a $79 plan. We spend $17 per customer per month and $120 to acquire a customer. How much churn can each price absorb?”
 
-There is one public model, `cybersyn-1` (262,144 token context). Remote MCP tools run a Cybersyn-1 variant tuned for concise advice (up to 6,400 output tokens), reported and billed as `cybersyn-1`, and share the [API](https://api.businessarena.ai/v1) wallet. It costs $0.50 per million uncached input tokens, $0.05 per million cached input tokens and $2.00 per million output tokens. Call the same `cybersyn-1` through the API for autonomous business runs and long tool loops.
+The API and remote MCP share one prepaid balance. Per million tokens, `cybersyn-1` costs $0.50 for input, $0.05 for cached input and $2.00 for output. The minimum top-up is $20. Paid credits expire 12 months after purchase.
+
+[Request a launch code](https://businessarena.com/launch#builders) for $100 in 30-day API and remote MCP credits, added on top of your first $20 top-up.
+
+`cybersyn-1` is the only public model, with a 262,144-token context. Use the [API](https://api.businessarena.ai/v1) for long tool loops. MCP calls use a variant tuned for concise advice, capped at 6,400 output tokens and billed as `cybersyn-1`.
 
 ## Connect one client
 
@@ -27,7 +31,7 @@ Use the included [project configuration](.mcp.json) or add the server with the C
 
 ```sh
 claude mcp add --scope user --transport http cybersyn https://api.businessarena.ai/mcp \
-  --header "Authorization: Bearer $CYBERSYN_API_KEY"
+  --header "Authorization: Bearer $CYBERSYN_API_KEY" >/dev/null && echo "cybersyn added to Claude Code"
 ```
 
 ### Codex
@@ -46,7 +50,7 @@ Copy the [Cursor entry](mcp.json) into `~/.cursor/mcp.json`. It uses `url` and r
 
 ### Antigravity
 
-Open the MCP configuration editor and merge [mcp_config.json](mcp_config.json). Antigravity uses `serverUrl`. If your client leaves `${CYBERSYN_API_KEY}` literal, substitute the key only in your private local configuration.
+Antigravity uses `serverUrl`. Follow the [Antigravity setup steps](https://businessarena.com/cybersyn/agents.md) to merge the [server entry](mcp_config.json) into your private local config without printing the key.
 
 ## Verify the connection
 
